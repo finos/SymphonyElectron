@@ -9,15 +9,11 @@
     - Cleans per-user registry entries (protocols, auto-launch Run keys, application registrations)
       for every currently-loaded user profile.
     - Removes residual installation directories (Program Files and %LOCALAPPDATA%\Programs\Symphony).
-    Deliberately NOT touched: user data under AppData (e.g. %APPDATA%\Symphony) and
-    HKLM:\SOFTWARE\Policies\Symphony.
 .PARAMETER LogPath
     Log file location.
 .NOTES
     Must run elevated (admin or SYSTEM). Exit codes: 0 = success, 3010 = success/reboot required,
     1 = at least one step failed, 5 = not elevated.
-    Limitation: msiexec cannot always remove a per-user MSI belonging to ANOTHER user from an elevated
-    context (1605). In that case files and registry entries are cleaned manually and a warning is logged.
 #>
 
 [CmdletBinding()]
